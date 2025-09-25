@@ -1,0 +1,42 @@
+import { Schema, model } from "mongoose";
+
+const employeeSchema = new Schema(
+  {
+    uniqueId: { type: String, required: true, unique: true },
+    firstName: { type: String, required: true },
+    middleName: { type: String },
+    lastName: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    phone: { type: String, required: true },
+    dob: { type: Date },
+    gender: { type: String, enum: ["Male", "Female", "Other"], required: true },
+
+    // Employment details
+    dateOfJoining: { type: Date },
+    designation: { type: String },
+    experienceYears: { type: Number, default: 0 },
+    currentSalary: { type: Number, default: 0 },
+    highestQualification: { type: String },
+    status: { type: String, enum: ["Active", "Inactive"], default: "Active" },
+
+    // Contact information
+    state: { type: String },
+    city: { type: String },
+    currentAddress: { type: String },
+    permanentAddress: { type: String },
+    emergencyContactName: { type: String },
+    emergencyContactNumber: { type: String },
+
+    // Bank details
+    accountHolderName: { type: String },
+    bankName: { type: String },
+    accountNumber: { type: String },
+    ifscCode: { type: String },
+
+
+    notes: { type: String },
+  },
+  { timestamps: true }
+);
+
+export default model("Employee", employeeSchema);
